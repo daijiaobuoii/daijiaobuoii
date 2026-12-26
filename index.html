@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">const supabase = createClient('https://xhdkjplhrntawrdndhqm.supabase.co', 'sb_publishable_To48prxnBhxCqDAxLeVtaQ_e7N3JPTt');</script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -330,8 +331,10 @@ body {
 <div id="toast" class="toast"></div>
 
 <script>
-let isBound = false;
+// --- Supabase 初始化 (请替换成你自己的URL和KEY) ---
+const supabase = createClient('你的项目URL', '你的anon public key');
 
+// --- 工具函数 ---
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.innerText = msg;
@@ -341,132 +344,121 @@ function showToast(msg) {
 }
 
 function toggleBind() {
-  isBound = !isBound;
-  document.getElementById('bindStatus').innerText = isBound ? '公众号已绑定' : '公众号未绑定';
-  document.getElementById('bindBtn').innerText = isBound ? '已绑定' : '公众号';
-  showToast(isBound ? '已绑定公众号（演示）' : '已取消绑定');
+  // 保持你原有的公众号绑定演示逻辑
+  const statusEl = document.getElementById('bindStatus');
+  const btnEl = document.getElementById('bindBtn');
+  const isBound = statusEl.innerText.includes('已');
+  statusEl.innerText = isBound ? '公众号未绑定' : '公众号已绑定';
+  btnEl.innerText = isBound ? '公众号' : '已绑定';
+  showToast(isBound ? '已取消绑定' : '已绑定公众号（演示）');
 }
 
+// --- 页面配置 (保留大部分演示页面，升级核心页面) ---
 const pageConfigs = {
-  device: {
-    title: '设备管理',
-    rows: [
-      ['当前设备', 'iPhone 演示机'],
-      ['授权状态', '已激活'],
-      ['绑定时间', '刚刚']
-    ],
-    btn: '刷新设备状态',
-    tip: '设备状态已刷新（演示）'
-  },
-  wallet: {
-    title: '钱包管理',
-    rows: [
-      ['账户余额', '¥ 128.00'],
-      ['今日收益', '¥ 6.50'],
-      ['提现状态', '正常']
-    ],
-    btn: '模拟签到 +1 元',
-    tip: '签到成功 +¥1.00（演示）'
-  },
-  app: {
-    title: '应用管理',
-    rows: [
-      ['应用数量', '3 个'],
-      ['默认源', '稳定线路'],
-      ['更新状态', '已是最新']
-    ],
-    btn: '检查更新',
-    tip: '已检查更新（演示）'
-  },
-  source: {
-    title: '软件源管理',
-    rows: [
-      ['当前源', '官方源'],
-      ['连接延迟', '28 ms'],
-      ['状态', '正常']
-    ],
-    btn: '测试连接',
-    tip: '软件源连接正常（演示）'
-  },
-  card: {
-    title: '卡密管理',
-    rows: [
-      ['可用卡密', '2 张'],
-      ['已使用', '0 张'],
-      ['示例卡密', 'DJ-8F2K-9A1C']
-    ],
-    btn: '生成一张测试卡密',
-    tip: '已生成测试卡密：DJ-2026-XXXX'
-  },
-  agent: {
-    title: '简易代销',
-    rows: [
-      ['代理等级', '普通代理'],
-      ['今日订单', '0 单'],
-      ['预计佣金', '¥ 0.00']
-    ],
-    btn: '刷新代销数据',
-    tip: '代销数据已刷新（演示）'
-  },
-  shop: {
-    title: '证书小铺',
-    rows: [
-      ['在售商品', '2 个'],
-      ['店铺状态', '营业中'],
-      ['今日访问', '12 次']
-    ],
-    btn: '刷新小铺',
-    tip: '小铺已刷新（演示）'
-  },
-  cert: {
-    title: '企业证书',
-    rows: [
-      ['可用证书', '1 个'],
-      ['有效期', '共享体验'],
-      ['说明', '可生成卡密兑换体验']
-    ],
-    btn: '体验生成兑换卡密',
-    tip: '体验卡密已生成（演示）'
-  },
-  help: {
-    title: '帮助中心',
-    rows: [
-      ['新手引导', '查看教程'],
-      ['常见问题', '卡密如何绑定'],
-      ['联系支持', 'QQ交流群']
-    ],
-    btn: '我知道了',
-    tip: '有问题可随时查看帮助（演示）'
-  }
+  device: { title: '设备管理', btn: '刷新设备状态', tip: '' }, // 逻辑在 renderSub 中单独处理
+  wallet: { title:'钱包管理', rows:[['账户余额','¥ 128.00'],['今日收益','¥ 6.50'],['提现状态','正常']], btn:'模拟签到 +1 元', tip:'签到成功 +¥1.00（演示）' },
+  app: { title:'应用管理', rows:[['应用数量','3 个'],['默认源','稳定线路'],['更新状态','已是最新']], btn:'检查更新', tip:'已检查更新（演示）' },
+  source: { title:'软件源管理', rows:[['当前源','官方源'],['连接延迟','28 ms'],['状态','正常']], btn:'测试连接', tip:'软件源连接正常（演示）' },
+  card: { title: '卡密管理', btn: '生成一张测试卡密', tip: '' }, // 逻辑在 renderSub 中单独处理
+  agent: { title:'简易代销', rows:[['代理等级','普通代理'],['今日订单','0 单'],['预计佣金','¥ 0.00']], btn:'刷新代销数据', tip:'代销数据已刷新（演示）' },
+  shop: { title:'证书小铺', rows:[['在售商品','2 个'],['店铺状态','营业中'],['今日访问','12 次']], btn:'刷新小铺', tip:'小铺已刷新（演示）' },
+  cert: { title:'企业证书', rows:[['可用证书','1 个'],['有效期','共享体验'],['说明','可生成卡密兑换体验']], btn:'体验生成兑换卡密', tip:'体验卡密已生成（演示）' },
+  help: { title:'帮助中心', rows:[['新手引导','查看教程'],['常见问题','卡密如何绑定'],['联系支持','QQ交流群']], btn:'我知道了', tip:'有问题可随时查看帮助（演示）' }
 };
 
-function renderSub(key, customTitle) {
-  const cfg = pageConfigs[key] || {
-    title: customTitle || '功能页',
-    rows: [['状态', '演示模式']],
-    btn: '点我测试',
-    tip: '点击成功（演示）'
-  };
-  document.getElementById('subTitle').innerText = customTitle || cfg.title;
-  const rowsHtml = cfg.rows.map(r => `
-    <div class="sub-row">
-      <span>${r[0]}</span>
-      <span class="pill">${r[1]}</span>
-    </div>
-  `).join('');
-  document.getElementById('subContent').innerHTML = `
-    <div class="sub-panel">
-      ${rowsHtml}
-      <button class="action-btn" onclick="showToast('${cfg.tip}')">${cfg.btn}</button>
-    </div>
-    <div class="sub-panel">
-      <div style="font-size:13px;color:#be5a83;line-height:1.6;">
-        当前为前端交互演示页面。后续接入真实后台和数据库后，这里会显示真实数据并支持操作。
+// --- 核心：动态渲染子页面 ---
+async function renderSub(key, customTitle) {
+  const titleEl = document.getElementById('subTitle');
+  const contentEl = document.getElementById('subContent');
+  
+  // 处理"卡密管理"页面的真实数据
+  if (key === 'card') {
+    titleEl.innerText = '卡密管理';
+    contentEl.innerHTML = '<div class="sub-panel"><p style="text-align:center;padding:20px;">加载卡密数据中...</p ></div>';
+    
+    // 1. 从数据库读取卡密
+    const { data: cards, error } = await supabase.from('cards').select('code, status').order('id', { ascending: false });
+    if (error) { contentEl.innerHTML = `<div class="sub-panel">加载失败: ${error.message}</div>`; return; }
+
+    const cardCount = cards.filter(c => c.status === 'unused').length;
+    const usedCount = cards.length - cardCount;
+    const latestCode = cards.length > 0 ? cards[0].code : '暂无';
+
+    contentEl.innerHTML = `
+      <div class="sub-panel">
+        <div class="sub-row"><span>可用卡密</span><span class="pill">${cardCount} 张</span></div>
+        <div class="sub-row"><span>已使用</span><span class="pill">${usedCount} 张</span></div>
+        <div class="sub-row"><span>最新卡密</span><span class="pill">${latestCode}</span></div>
+        <button class="action-btn" onclick="generateCard()">生成一张测试卡密</button>
       </div>
-    </div>
-  `;
+      <div class="sub-panel">
+        <div class="sub-row"><span>使用说明</span><span>复制卡密到"设备管理"页进行绑定</span></div>
+      </div>
+    `;
+    return;
+  }
+
+  // 处理"设备管理"页面的真实数据
+  if (key === 'device') {
+    titleEl.innerText = '设备管理';
+    contentEl.innerHTML = '<div class="sub-panel"><p style="text-align:center;padding:20px;">加载设备数据中...</p ></div>';
+
+    // 1. 从数据库读取绑定记录
+    const { data: devices, error } = await supabase.from('devices').select('card_code, device_name, bound_at').order('id', { ascending: false });
+    if (error) { contentEl.innerHTML = `<div class="sub-panel">加载失败: ${error.message}</div>`; return; }
+
+    const deviceCount = devices.length;
+    const latestDevice = devices.length > 0 ? devices[0].device_name : '暂无';
+
+    contentEl.innerHTML = `
+      <div class="sub-panel">
+        <div class="sub-row"><span>已绑定设备</span><span class="pill">${deviceCount} 台</span></div>
+        <div class="sub-row"><span>最近绑定</span><span class="pill">${latestDevice}</span></div>
+        <div class="sub-row"><span>操作</span><span><input type="text" id="cardInput" placeholder="输入卡密..." style="width:120px;padding:4px;border:1px solid #ffe4e6;border-radius:8px;"></span></div>
+        <button class="action-btn" onclick="bindDevice()">绑定新设备</button>
+      </div>
+    `;
+    return;
+  }
+
+  // 其他页面保持原有的演示逻辑
+  const cfg = pageConfigs[key] || { title: customTitle || '功能页', rows:[['状态','演示模式']], btn:'点我测试', tip:'点击成功（演示）' };
+  titleEl.innerText = customTitle || cfg.title;
+  const rowsHtml = cfg.rows.map(r => `<div class="sub-row"><span>${r[0]}</span><span class="pill">${r[1]}</span></div>`).join('');
+  contentEl.innerHTML = `<div class="sub-panel">${rowsHtml}<button class="action-btn" onclick="showToast('${cfg.tip}')">${cfg.btn}</button></div>`;
 }
 
+// --- 数据库操作函数 ---
+async function generateCard() {
+  // 生成一个随机卡密
+  const newCode = 'DJ-' + Math.random().toString(36).substring(2, 6).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+  const { error } = await supabase.from('cards').insert({ code: newCode, status: 'unused' });
+  if (error) { showToast('生成失败: ' + error.message); } else { showToast('已生成新卡密: ' + newCode); renderSub('card'); }
+}
+
+async function bindDevice() {
+  const input = document.getElementById('cardInput');
+  const cardCode = input ? input.value.trim() : '';
+  if (!cardCode) { showToast('请输入卡密'); return; }
+
+  // 1. 检查卡密是否有效且未使用
+  const { data: card, error: cardError } = await supabase.from('cards').select('id, status').eq('code', cardCode).single();
+  if (cardError || !card) { showToast('卡密无效'); return; }
+  if (card.status !== 'unused') { showToast('卡密已被使用'); return; }
+
+  // 2. 将卡密标记为已使用，并插入设备记录
+  const { error: updateError } = await supabase.from('cards').update({ status: 'used' }).eq('id', card.id);
+  if (updateError) { showToast('更新卡密状态失败'); return; }
+
+  const deviceName = 'iPhone 演示机'; // 可以改成更真实的设备名
+  const { error: insertError } = await supabase.from('devices').insert({ card_code: cardCode, device_name: deviceName });
+  if (insertError) { showToast('绑定失败'); return; }
+
+  showToast('绑定成功！');
+  renderSub('device'); // 刷新设备页面
+}
+
+// --- 原有导航逻辑 (保持不变) ---
 function openPage(title, key) {
   document.getElementById('homePage').classList.add('hidden');
   document.getElementById('subPage').classList.add('active');
@@ -474,27 +466,19 @@ function openPage(title, key) {
   setActiveNav(key);
   window.scrollTo(0, 0);
 }
-
 function switchTab(tab) {
-  if (tab === 'home') {
-    goHome();
-    return;
-  }
+  if (tab === 'home') { goHome(); return; }
   openPage('', tab);
   setActiveNav(tab);
 }
-
 function goHome() {
   document.getElementById('homePage').classList.remove('hidden');
   document.getElementById('subPage').classList.remove('active');
   setActiveNav('home');
   window.scrollTo(0, 0);
 }
-
 function setActiveNav(key) {
-  document.querySelectorAll('.nav-item').forEach(el => {
-    el.classList.toggle('active', el.dataset.tab === key);
-  });
+  document.querySelectorAll('.nav-item').forEach(el => { el.classList.toggle('active', el.dataset.tab === key); });
 }
 </script>
 
