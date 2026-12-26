@@ -142,13 +142,8 @@ body {
 .modal-cancel { background: #ffe4e6; color: #be5a83; }
 .modal-ok { background: #ffbaba; color: #fff; }
 .pay-qr {
-  display: block;
-  width: 220px;
-  max-width: 100%;
-  margin: 12px auto;
-  border-radius: 16px;
-  border: 4px solid #ffe4e6;
-  background: #fff;
+  display: block; width: 220px; max-width: 100%; margin: 12px auto;
+  border-radius: 16px; border: 4px solid #ffe4e6; background: #fff;
 }
 .pay-box { text-align: center; }
 .pay-price { font-size: 22px; font-weight: bold; color: #e11d48; margin: 6px 0; }
@@ -268,7 +263,7 @@ body {
 window.App = (function () {
   const SUPABASE_URL = 'https://xhdkjplhrntawrdndhqm.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_To48prxnBhxCqDAxLeVtaQ_e7N3JPTt';
-  const WECHAT_ID = 'your_wechat_id';
+  const WECHAT_ID = 'tirioi';
   const PRICE = '9.9';
 
   let db = null;
@@ -284,10 +279,7 @@ window.App = (function () {
   }
 
   function load(key, fallback) {
-    try {
-      const raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch (e) { return fallback; }
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
   }
   function save(key, val) {
     try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
@@ -322,9 +314,7 @@ window.App = (function () {
     document.getElementById('loginError').textContent = '';
     document.getElementById('loginMask').classList.add('show');
   }
-  function closeLogin() {
-    document.getElementById('loginMask').classList.remove('show');
-  }
+  function closeLogin() { document.getElementById('loginMask').classList.remove('show'); }
 
   async function submitLogin() {
     const id = document.getElementById('adminUser').value.trim();
@@ -363,17 +353,12 @@ window.App = (function () {
   function isAdmin() { return currentUser && currentUser.role === 'admin'; }
 
   const restrictedKeys = ['card', 'agent', 'shop', 'source', 'cert'];
-
   function requirePermission(key) {
     if (restrictedKeys.includes(key) && !currentUser) {
-      openLogin();
-      toast('请先登录管理员或代理账号');
-      return false;
+      openLogin(); toast('请先登录管理员或代理账号'); return false;
     }
     if (['source', 'cert'].includes(key) && !isAdmin()) {
-      openLogin();
-      toast('该功能仅管理员可用');
-      return false;
+      openLogin(); toast('该功能仅管理员可用'); return false;
     }
     return true;
   }
@@ -384,14 +369,12 @@ window.App = (function () {
     if (res.error) { toast('读取卡密失败：' + res.error.message); return []; }
     return res.data || [];
   }
-
   async function getDevices() {
     if (!initDb()) return [];
     const res = await db.from('devices').select('*').order('id', { ascending: false });
     if (res.error) { toast('读取设备失败：' + res.error.message); return []; }
     return res.data || [];
   }
-
   async function getOrders() {
     if (!initDb()) return [];
     const res = await db.from('orders').select('*').order('id', { ascending: false });
@@ -416,16 +399,9 @@ window.App = (function () {
   }
 
   const titles = {
-    buy: '购买卡密',
-    device: '设备激活',
-    card: '卡密管理',
-    agent: '简易代销',
-    wallet: '钱包管理',
-    app: '应用管理',
-    shop: '贴牌 / 证书小铺',
-    source: '软件源管理',
-    cert: '企业证书',
-    help: '帮助中心'
+    buy: '购买卡密', device: '设备激活', card: '卡密管理', agent: '简易代销',
+    wallet: '钱包管理', app: '应用管理', shop: '贴牌 / 证书小铺',
+    source: '软件源管理', cert: '企业证书', help: '帮助中心'
   };
 
   async function render(key) {
@@ -555,13 +531,8 @@ window.App = (function () {
       shop: { rows: [['在售商品', '2 个'], ['店铺状态', '营业中'], ['今日访问', '12 次']], btn: '刷新小铺', tip: '小铺已刷新（演示）' },
       cert: { rows: [['可用证书', '1 个'], ['有效期', '共享体验'], ['说明', '可生成卡密兑换体验']], btn: '体验生成兑换卡密', tip: '体验卡密已生成（演示）' },
       help: {
-        rows: [
-          ['购买流程', '扫码付款 → 截图客服 → 发卡密'],
-          ['激活方式', '设备激活页输入卡密'],
-          ['客服微信', WECHAT_ID]
-        ],
-        btn: '我知道了',
-        tip: '有问题随时联系客服'
+        rows: [['购买流程', '扫码付款 → 截图客服 → 发卡密'], ['激活方式', '设备激活页输入卡密'], ['客服微信', WECHAT_ID]],
+        btn: '我知道了', tip: '有问题随时联系客服'
       }
     };
     const cfg = configs[key] || { rows: [['状态', '演示模式']], btn: '点我测试', tip: '点击成功（演示）' };
@@ -578,12 +549,7 @@ window.App = (function () {
     if (!isAdmin()) { toast('仅管理员可生成卡密'); return; }
     if (!initDb()) { toast('云数据库未连接'); return; }
     const code = genCode();
-    const res = await db.from('cards').insert({
-      code,
-      status: 'unused',
-      owner_id: currentUser.id,
-      price: Number(PRICE)
-    });
+    const res = await db.from('cards').insert({ code, status: 'unused', owner_id: currentUser.id, price: Number(PRICE) });
     if (res.error) { toast('生成失败：' + res.error.message); return; }
     toast('已生成：' + code);
     render('card');
@@ -600,16 +566,11 @@ window.App = (function () {
     if (res.data.status !== 'unused') { toast('卡密已被使用或禁用'); return; }
 
     const upd = await db.from('cards').update({
-      status: 'used',
-      used_at: new Date().toISOString(),
-      used_by_device: 'iPhone 演示机'
+      status: 'used', used_at: new Date().toISOString(), used_by_device: 'iPhone 演示机'
     }).eq('id', res.data.id);
     if (upd.error) { toast('核销失败：' + upd.error.message); return; }
 
-    const ins = await db.from('devices').insert({
-      card_code: code,
-      device_name: 'iPhone 演示机'
-    });
+    const ins = await db.from('devices').insert({ card_code: code, device_name: 'iPhone 演示机' });
     if (ins.error) { toast('写入设备失败：' + ins.error.message); return; }
 
     toast('绑定成功');
@@ -624,15 +585,10 @@ window.App = (function () {
 
     const orderNo = 'BUY' + Date.now();
     const res = await db.from('orders').insert({
-      order_no: orderNo,
-      agent_id: 'buyer',
-      card_code: '',
-      amount: Number(PRICE),
-      commission: 0,
-      status: 'pending'
+      order_no: orderNo, agent_id: 'buyer', card_code: '',
+      amount: Number(PRICE), commission: 0, status: 'pending'
     });
     if (res.error) { toast('提交失败：' + res.error.message); return; }
-
     toast('订单已提交，请加客服微信发付款截图');
   }
 
@@ -643,12 +599,8 @@ window.App = (function () {
     const amount = Number(PRICE);
     const commission = Number((amount * (currentUser.commission_rate || 0.3)).toFixed(2));
     const res = await db.from('orders').insert({
-      order_no: orderNo,
-      agent_id: currentUser.id,
-      card_code: 'DJ-DEMO-DEMO-DEMO',
-      amount,
-      commission,
-      status: 'paid'
+      order_no: orderNo, agent_id: currentUser.id, card_code: 'DJ-DEMO-DEMO-DEMO',
+      amount, commission, status: 'paid'
     });
     if (res.error) { toast('下单失败：' + res.error.message); return; }
     toast('已生成模拟订单，佣金 ¥' + commission);
@@ -682,17 +634,12 @@ window.App = (function () {
     window.scrollTo(0, 0);
   }
 
-  function tab(key) {
-    if (key === 'home') home(); else open(key);
-  }
+  function tab(key) { if (key === 'home') home(); else open(key); }
 
   window.__initApp = function () {
     currentUser = load('dj_current_user', null);
     setLoginBtn();
-    if (!initDb()) {
-      setCloudStatus('云库连接失败，请刷新重试');
-      return;
-    }
+    if (!initDb()) { setCloudStatus('云库连接失败，请刷新重试'); return; }
     setCloudStatus('正在检测云数据库...');
     db.from('profiles').select('id').limit(1).then(res => {
       if (res.error) setCloudStatus('云库表未建好或网络异常');
@@ -705,18 +652,8 @@ window.App = (function () {
   }
 
   return {
-    toast,
-    open,
-    home,
-    tab,
-    onAdminBtn,
-    closeLogin,
-    submitLogin,
-    generateCard,
-    bindDevice,
-    submitBuy,
-    createAgentOrder,
-    signIn
+    toast, open, home, tab, onAdminBtn, closeLogin, submitLogin,
+    generateCard, bindDevice, submitBuy, createAgentOrder, signIn
   };
 })();
 </script>
