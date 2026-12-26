@@ -1,284 +1,174 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">const supabase = createClient('https://xhdkjplhrntawrdndhqm.supabase.co', 'sb_publishable_To48prxnBhxCqDAxLeVtaQ_e7N3JPTt');</script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>呆胶布</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>呆胶布 · 购买与授权</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
 body {
   background: #ffe4e6;
-  font-family: -apple-system, "PingFang SC", sans-serif;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   padding: 12px 14px calc(110px + env(safe-area-inset-bottom));
   max-width: 480px;
   margin: 0 auto;
   color: #111827;
 }
-
 .topbar {
-  background: #ffffff;
-  border-radius: 18px;
-  padding: 14px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-  box-shadow: 0 4px 16px rgba(255,123,156,0.18);
+  background: #fff; border-radius: 18px; padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px; box-shadow: 0 4px 16px rgba(255,123,156,.18);
 }
-
 .logo { font-weight: bold; font-size: 17px; color: #ff7b9c; }
-
 .avatar {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #ffb8b8;
-  cursor: pointer;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: #ffb8b8; cursor: pointer; border: 2px solid #fff;
 }
-
 .notice {
-  background: #ffffff;
-  border-radius: 18px;
-  padding: 16px;
-  margin-bottom: 18px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 4px 14px rgba(255,123,156,0.12);
+  background: #fff; border-radius: 18px; padding: 16px; margin-bottom: 18px;
+  display: flex; justify-content: space-between; align-items: center;
+  box-shadow: 0 4px 14px rgba(255,123,156,.12);
 }
-
 .notice-title { font-size: 16px; font-weight: bold; color: #ff7b9c; }
-
 .notice-sub {
-  font-size: 12px;
-  background: #ffe4e6;
-  color: #ff7b9c;
-  padding: 2px 8px;
-  border-radius: 20px;
-  display: inline-block;
-  margin-top: 4px;
+  font-size: 12px; background: #ffe4e6; color: #ff7b9c;
+  padding: 2px 8px; border-radius: 20px; display: inline-block; margin-top: 4px;
 }
-
 .notice-btn {
-  font-size: 13px;
-  background: #ffb8b8;
-  color: #ffffff;
-  padding: 6px 12px;
-  border-radius: 20px;
-  border: none;
-  cursor: pointer;
+  font-size: 13px; background: #ffb8b8; color: #fff;
+  padding: 6px 12px; border-radius: 20px; border: none; cursor: pointer;
 }
-
 .section-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 14px 2px 10px;
-  font-weight: bold;
-  font-size: 16px;
-  color: #111827;
+  display: flex; justify-content: space-between; align-items: center;
+  margin: 14px 2px 10px; font-weight: bold; font-size: 16px; color: #111827;
 }
-
-.section-title .en {
-  font-size: 12px;
-  color: #be5a83;
-  font-weight: normal;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
+.section-title .en { font-size: 12px; color: #be5a83; font-weight: normal; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .card {
-  background: #ffbaba;
-  border-radius: 18px;
-  padding: 16px 14px;
-  box-shadow: 0 4px 14px rgba(255,123,156,0.20);
-  cursor: pointer;
-  transition: transform 0.12s ease, opacity 0.12s ease;
+  background: #ffbaba; border-radius: 18px; padding: 16px 14px;
+  box-shadow: 0 4px 14px rgba(255,123,156,.2); cursor: pointer;
+  transition: transform .12s ease, opacity .12s ease; user-select: none;
 }
-
-.card:active { transform: scale(0.97); opacity: 0.9; }
-
+.card:active { transform: scale(.97); opacity: .88; }
 .icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  margin-bottom: 12px;
-  background: #ffffff;
-  color: #111827;
+  width: 42px; height: 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; margin-bottom: 12px; background: #fff; color: #111827;
 }
-
-.card-name {
-  font-weight: 600;
-  font-size: 15px;
-  color: #ffffff;
-  text-shadow: 0 1px 2px rgba(190,90,131,0.35);
-}
-
-.card-desc {
-  font-size: 12px;
-  color: #ffffff;
-  margin-top: 4px;
-  text-shadow: 0 1px 2px rgba(190,90,131,0.35);
-  opacity: 0.96;
-}
-
-/* 子页面 */
-.sub-page {
-  display: none;
-}
-.sub-page.active {
-  display: block;
-}
-.home-page {
-  display: block;
-}
-.home-page.hidden {
-  display: none;
-}
-
+.card-name { font-weight: 600; font-size: 15px; color: #fff; text-shadow: 0 1px 2px rgba(190,90,131,.35); }
+.card-desc { font-size: 12px; color: #fff; margin-top: 4px; opacity: .96; text-shadow: 0 1px 2px rgba(190,90,131,.35); }
+.home-page.hidden { display: none; }
+.sub-page { display: none; }
+.sub-page.active { display: block; }
 .sub-header {
-  background: #ffffff;
-  border-radius: 18px;
-  padding: 14px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-  box-shadow: 0 4px 16px rgba(255,123,156,0.16);
+  background: #fff; border-radius: 18px; padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px; box-shadow: 0 4px 16px rgba(255,123,156,.16);
 }
 .sub-back {
-  border: none;
-  background: #ffe4e6;
-  color: #be5a83;
-  font-weight: bold;
-  padding: 6px 12px;
-  border-radius: 20px;
-  cursor: pointer;
+  border: none; background: #ffe4e6; color: #be5a83;
+  font-weight: bold; padding: 6px 12px; border-radius: 20px; cursor: pointer;
 }
-.sub-title {
-  font-weight: bold;
-  font-size: 16px;
-  color: #ff7b9c;
-}
+.sub-title { font-weight: bold; font-size: 16px; color: #ff7b9c; }
 .sub-panel {
-  background: #ffffff;
-  border-radius: 18px;
-  padding: 16px;
-  box-shadow: 0 4px 14px rgba(255,123,156,0.14);
-  margin-bottom: 12px;
+  background: #fff; border-radius: 18px; padding: 16px;
+  box-shadow: 0 4px 14px rgba(255,123,156,.14); margin-bottom: 12px;
 }
 .sub-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 0;
-  border-bottom: 1px solid #ffe4e6;
-  font-size: 14px;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 0; border-bottom: 1px solid #ffe4e6; font-size: 14px; gap: 10px;
 }
 .sub-row:last-child { border-bottom: none; }
 .pill {
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 20px;
-  background: #ffe4e6;
-  color: #be5a83;
+  font-size: 12px; padding: 4px 10px; border-radius: 20px;
+  background: #ffe4e6; color: #be5a83; word-break: break-all;
 }
 .action-btn {
-  width: 100%;
-  margin-top: 10px;
-  border: none;
-  background: #ffbaba;
-  color: #ffffff;
-  font-weight: bold;
-  font-size: 14px;
-  padding: 12px;
-  border-radius: 14px;
-  cursor: pointer;
+  width: 100%; margin-top: 10px; border: none;
+  background: #ffbaba; color: #fff; font-weight: bold;
+  font-size: 14px; padding: 12px; border-radius: 14px; cursor: pointer;
 }
-.action-btn:active { opacity: 0.85; }
-
-/* 底部悬浮导航 */
+.action-btn:active { opacity: .82; }
+.danger-btn { background: #ff7b9c; }
+.text-input {
+  width: 100%; padding: 10px 12px; border: 1px solid #ffd1dc;
+  border-radius: 12px; font-size: 14px; outline: none; margin-top: 8px;
+  background: #fffafb;
+}
 .bottom-nav {
-  position: fixed;
-  left: 50%;
-  bottom: calc(14px + env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  width: calc(100% - 28px);
-  max-width: 452px;
-  background: rgba(255,255,255,0.96);
-  backdrop-filter: blur(10px);
-  border-radius: 40px;
-  display: flex;
-  justify-content: space-around;
-  padding: 8px 6px;
-  box-shadow: 0 8px 24px rgba(255,123,156,0.22);
-  z-index: 99;
+  position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom));
+  transform: translateX(-50%); width: calc(100% - 28px); max-width: 452px;
+  background: rgba(255,255,255,.96); backdrop-filter: blur(10px);
+  border-radius: 40px; display: flex; justify-content: space-around;
+  padding: 8px 6px; box-shadow: 0 8px 24px rgba(255,123,156,.22); z-index: 99;
 }
-
 .nav-item {
-  font-size: 11px;
-  color: #be5a83;
-  text-align: center;
-  padding: 6px 8px;
-  border-radius: 30px;
-  cursor: pointer;
-  user-select: none;
+  font-size: 11px; color: #be5a83; text-align: center;
+  padding: 6px 8px; border-radius: 30px; cursor: pointer; user-select: none;
 }
-
 .nav-item.active {
-  background: #ffb8b8;
-  color: #ffffff;
-  font-weight: bold;
-  box-shadow: 0 4px 10px rgba(255,123,156,0.25);
+  background: #ffb8b8; color: #fff; font-weight: bold;
+  box-shadow: 0 4px 10px rgba(255,123,156,.25);
 }
-
-/* 轻提示 */
 .toast {
-  position: fixed;
-  left: 50%;
-  bottom: 100px;
-  transform: translateX(-50%) translateY(10px);
-  background: rgba(17,24,39,0.88);
-  color: #ffffff;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 13px;
-  opacity: 0;
-  pointer-events: none;
-  transition: all 0.2s ease;
-  z-index: 200;
+  position: fixed; left: 50%; bottom: 100px; transform: translateX(-50%) translateY(10px);
+  background: rgba(17,24,39,.9); color: #fff; padding: 8px 16px; border-radius: 20px;
+  font-size: 13px; opacity: 0; pointer-events: none; transition: all .2s ease;
+  z-index: 200; max-width: 82%; text-align: center;
 }
-.toast.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.modal-mask {
+  position: fixed; inset: 0; background: rgba(17,24,39,.45);
+  display: none; align-items: center; justify-content: center; z-index: 300; padding: 20px;
 }
+.modal-mask.show { display: flex; }
+.modal-card {
+  width: 100%; max-width: 340px; background: #fff;
+  border-radius: 20px; padding: 20px; box-shadow: 0 12px 32px rgba(0,0,0,.18);
+}
+.modal-title { font-size: 17px; font-weight: bold; color: #ff7b9c; margin-bottom: 6px; }
+.modal-tip { font-size: 12px; color: #be5a83; margin-bottom: 12px; line-height: 1.5; }
+.modal-input {
+  width: 100%; padding: 11px 12px; border: 1px solid #ffd1dc;
+  border-radius: 12px; font-size: 14px; outline: none; background: #fffafb;
+}
+.modal-error { color: #e11d48; font-size: 12px; min-height: 18px; margin-top: 6px; }
+.modal-actions { display: flex; gap: 10px; margin-top: 14px; }
+.modal-btn {
+  flex: 1; border: none; padding: 11px; border-radius: 12px;
+  font-size: 14px; font-weight: bold; cursor: pointer;
+}
+.modal-cancel { background: #ffe4e6; color: #be5a83; }
+.modal-ok { background: #ffbaba; color: #fff; }
+.pay-qr {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  margin: 12px auto;
+  border-radius: 16px;
+  border: 4px solid #ffe4e6;
+  background: #fff;
+}
+.pay-box { text-align: center; }
+.pay-price { font-size: 22px; font-weight: bold; color: #e11d48; margin: 6px 0; }
+.pay-note { font-size: 12px; color: #9ca3af; line-height: 1.6; margin-top: 6px; }
 </style>
 </head>
 <body>
 
-<!-- 首页 -->
 <div id="homePage" class="home-page">
   <div class="topbar">
     <div class="logo">呆胶布</div>
-    <div class="avatar" onclick="showToast('个人中心：呆胶布用户')"></div>
+    <div class="avatar" onclick="App.onAdminBtn()"></div>
   </div>
 
   <div class="notice">
     <div>
       <div class="notice-title">系统通知</div>
-      <div id="bindStatus" class="notice-sub">公众号未绑定</div>
+      <div id="cloudStatus" class="notice-sub">正在连接云数据库...</div>
     </div>
-    <button id="bindBtn" class="notice-btn" onclick="toggleBind()">公众号</button>
+    <button id="loginBtn" class="notice-btn" onclick="App.onAdminBtn()">管理员登录</button>
   </div>
 
   <div class="section-title">
@@ -287,200 +177,548 @@ body {
   </div>
 
   <div class="grid">
-    <div class="card" onclick="openPage('设备管理','device')"><div class="icon">📱</div><div class="card-name">设备管理</div></div>
-    <div class="card" onclick="openPage('钱包管理','wallet')"><div class="icon">💳</div><div class="card-name">钱包管理</div></div>
-    <div class="card" onclick="openPage('应用管理','app')"><div class="icon">▦</div><div class="card-name">应用管理</div></div>
-    <div class="card" onclick="openPage('软件源管理','source')"><div class="icon">📲</div><div class="card-name">软件源管理</div></div>
-    <div class="card" onclick="openPage('卡密管理','card')"><div class="icon">▤</div><div class="card-name">卡密管理</div></div>
-    <div class="card" onclick="openPage('贴牌管理','shop')"><div class="icon">🎁</div><div class="card-name">贴牌管理</div></div>
-    <div class="card" onclick="openPage('简易代销','agent')"><div class="icon">▦</div><div class="card-name">简易代销</div></div>
-    <div class="card" onclick="openPage('证书小铺','shop')"><div class="icon">▦</div><div class="card-name">证书小铺</div><div class="card-desc">证书小铺</div></div>
-  </div>
-
-  <div class="section-title">
-    <div>其他功能</div>
-    <span class="en">Third Party</span>
-  </div>
-
-  <div class="grid">
-    <div class="card" onclick="openPage('企业证书','cert')"><div class="icon">▦</div><div class="card-name">企业证书</div><div class="card-desc">免费共享企业书可生成卡密兑换体验</div></div>
-    <div class="card" onclick="openPage('帮助中心','help')"><div class="icon">📖</div><div class="card-name">帮助中心</div><div class="card-desc">新手可看</div></div>
+    <div class="card" onclick="App.open('buy')">
+      <div class="icon">🛒</div><div class="card-name">购买卡密</div>
+      <div class="card-desc">扫码支付，人工发货</div>
+    </div>
+    <div class="card" onclick="App.open('device')">
+      <div class="icon">📱</div><div class="card-name">设备激活</div>
+    </div>
+    <div class="card" onclick="App.open('card')">
+      <div class="icon">▤</div><div class="card-name">卡密管理</div>
+    </div>
+    <div class="card" onclick="App.open('agent')">
+      <div class="icon">▦</div><div class="card-name">简易代销</div>
+    </div>
+    <div class="card" onclick="App.open('wallet')">
+      <div class="icon">💳</div><div class="card-name">钱包管理</div>
+    </div>
+    <div class="card" onclick="App.open('app')">
+      <div class="icon">▦</div><div class="card-name">应用管理</div>
+    </div>
+    <div class="card" onclick="App.open('shop')">
+      <div class="icon">🎁</div><div class="card-name">贴牌管理</div>
+    </div>
+    <div class="card" onclick="App.open('help')">
+      <div class="icon">📖</div><div class="card-name">帮助中心</div>
+      <div class="card-desc">新手可看</div>
+    </div>
   </div>
 </div>
 
-<!-- 子页面 -->
 <div id="subPage" class="sub-page">
   <div class="sub-header">
-    <button class="sub-back" onclick="goHome()">← 返回</button>
+    <button class="sub-back" onclick="App.home()">← 返回</button>
     <div id="subTitle" class="sub-title">页面标题</div>
     <div style="width:56px;"></div>
   </div>
   <div id="subContent"></div>
 </div>
 
-<!-- 底部导航 -->
 <div class="bottom-nav">
-  <div class="nav-item active" data-tab="home" onclick="switchTab('home')">首页</div>
-  <div class="nav-item" data-tab="device" onclick="switchTab('device')">设备</div>
-  <div class="nav-item" data-tab="agent" onclick="switchTab('agent')">代销</div>
-  <div class="nav-item" data-tab="shop" onclick="switchTab('shop')">小铺</div>
-  <div class="nav-item" data-tab="app" onclick="switchTab('app')">应用</div>
-  <div class="nav-item" data-tab="card" onclick="switchTab('card')">卡密</div>
+  <div class="nav-item active" data-tab="home" onclick="App.tab('home')">首页</div>
+  <div class="nav-item" data-tab="buy" onclick="App.tab('buy')">购买</div>
+  <div class="nav-item" data-tab="device" onclick="App.tab('device')">设备</div>
+  <div class="nav-item" data-tab="card" onclick="App.tab('card')">卡密</div>
+  <div class="nav-item" data-tab="agent" onclick="App.tab('agent')">代销</div>
+  <div class="nav-item" data-tab="help" onclick="App.tab('help')">帮助</div>
 </div>
 
 <div id="toast" class="toast"></div>
 
+<div id="loginMask" class="modal-mask">
+  <div class="modal-card">
+    <div class="modal-title">管理员登录</div>
+    <div class="modal-tip">默认账号 admin，密码 admin123</div>
+    <input id="adminUser" class="modal-input" value="admin" placeholder="账号" autocomplete="off" style="margin-bottom:8px;">
+    <input id="adminPwd" class="modal-input" type="password" placeholder="密码" autocomplete="off">
+    <div id="loginError" class="modal-error"></div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-cancel" onclick="App.closeLogin()">取消</button>
+      <button class="modal-btn modal-ok" onclick="App.submitLogin()">登录</button>
+    </div>
+  </div>
+</div>
+
 <script>
-// --- Supabase 初始化 (请替换成你自己的URL和KEY) ---
-const supabase = createClient('你的项目URL', '你的anon public key');
-
-// --- 工具函数 ---
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.innerText = msg;
-  t.classList.add('show');
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => t.classList.remove('show'), 1600);
-}
-
-function toggleBind() {
-  // 保持你原有的公众号绑定演示逻辑
-  const statusEl = document.getElementById('bindStatus');
-  const btnEl = document.getElementById('bindBtn');
-  const isBound = statusEl.innerText.includes('已');
-  statusEl.innerText = isBound ? '公众号未绑定' : '公众号已绑定';
-  btnEl.innerText = isBound ? '公众号' : '已绑定';
-  showToast(isBound ? '已取消绑定' : '已绑定公众号（演示）');
-}
-
-// --- 页面配置 (保留大部分演示页面，升级核心页面) ---
-const pageConfigs = {
-  device: { title: '设备管理', btn: '刷新设备状态', tip: '' }, // 逻辑在 renderSub 中单独处理
-  wallet: { title:'钱包管理', rows:[['账户余额','¥ 128.00'],['今日收益','¥ 6.50'],['提现状态','正常']], btn:'模拟签到 +1 元', tip:'签到成功 +¥1.00（演示）' },
-  app: { title:'应用管理', rows:[['应用数量','3 个'],['默认源','稳定线路'],['更新状态','已是最新']], btn:'检查更新', tip:'已检查更新（演示）' },
-  source: { title:'软件源管理', rows:[['当前源','官方源'],['连接延迟','28 ms'],['状态','正常']], btn:'测试连接', tip:'软件源连接正常（演示）' },
-  card: { title: '卡密管理', btn: '生成一张测试卡密', tip: '' }, // 逻辑在 renderSub 中单独处理
-  agent: { title:'简易代销', rows:[['代理等级','普通代理'],['今日订单','0 单'],['预计佣金','¥ 0.00']], btn:'刷新代销数据', tip:'代销数据已刷新（演示）' },
-  shop: { title:'证书小铺', rows:[['在售商品','2 个'],['店铺状态','营业中'],['今日访问','12 次']], btn:'刷新小铺', tip:'小铺已刷新（演示）' },
-  cert: { title:'企业证书', rows:[['可用证书','1 个'],['有效期','共享体验'],['说明','可生成卡密兑换体验']], btn:'体验生成兑换卡密', tip:'体验卡密已生成（演示）' },
-  help: { title:'帮助中心', rows:[['新手引导','查看教程'],['常见问题','卡密如何绑定'],['联系支持','QQ交流群']], btn:'我知道了', tip:'有问题可随时查看帮助（演示）' }
-};
-
-// --- 核心：动态渲染子页面 ---
-async function renderSub(key, customTitle) {
-  const titleEl = document.getElementById('subTitle');
-  const contentEl = document.getElementById('subContent');
-  
-  // 处理"卡密管理"页面的真实数据
-  if (key === 'card') {
-    titleEl.innerText = '卡密管理';
-    contentEl.innerHTML = '<div class="sub-panel"><p style="text-align:center;padding:20px;">加载卡密数据中...</p ></div>';
-    
-    // 1. 从数据库读取卡密
-    const { data: cards, error } = await supabase.from('cards').select('code, status').order('id', { ascending: false });
-    if (error) { contentEl.innerHTML = `<div class="sub-panel">加载失败: ${error.message}</div>`; return; }
-
-    const cardCount = cards.filter(c => c.status === 'unused').length;
-    const usedCount = cards.length - cardCount;
-    const latestCode = cards.length > 0 ? cards[0].code : '暂无';
-
-    contentEl.innerHTML = `
-      <div class="sub-panel">
-        <div class="sub-row"><span>可用卡密</span><span class="pill">${cardCount} 张</span></div>
-        <div class="sub-row"><span>已使用</span><span class="pill">${usedCount} 张</span></div>
-        <div class="sub-row"><span>最新卡密</span><span class="pill">${latestCode}</span></div>
-        <button class="action-btn" onclick="generateCard()">生成一张测试卡密</button>
-      </div>
-      <div class="sub-panel">
-        <div class="sub-row"><span>使用说明</span><span>复制卡密到"设备管理"页进行绑定</span></div>
-      </div>
-    `;
-    return;
+(function loadSupabase(cb) {
+  const urls = [
+    'https://unpkg.com/@supabase/supabase-js@2',
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+    'https://cdn.jsdelivr.net.cn/npm/@supabase/supabase-js@2'
+  ];
+  let idx = 0;
+  function tryNext() {
+    if (window.supabase) { cb(true); return; }
+    if (idx >= urls.length) { cb(false); return; }
+    const s = document.createElement('script');
+    s.src = urls[idx++];
+    s.onload = () => cb(!!window.supabase);
+    s.onerror = () => tryNext();
+    document.head.appendChild(s);
   }
-
-  // 处理"设备管理"页面的真实数据
-  if (key === 'device') {
-    titleEl.innerText = '设备管理';
-    contentEl.innerHTML = '<div class="sub-panel"><p style="text-align:center;padding:20px;">加载设备数据中...</p ></div>';
-
-    // 1. 从数据库读取绑定记录
-    const { data: devices, error } = await supabase.from('devices').select('card_code, device_name, bound_at').order('id', { ascending: false });
-    if (error) { contentEl.innerHTML = `<div class="sub-panel">加载失败: ${error.message}</div>`; return; }
-
-    const deviceCount = devices.length;
-    const latestDevice = devices.length > 0 ? devices[0].device_name : '暂无';
-
-    contentEl.innerHTML = `
-      <div class="sub-panel">
-        <div class="sub-row"><span>已绑定设备</span><span class="pill">${deviceCount} 台</span></div>
-        <div class="sub-row"><span>最近绑定</span><span class="pill">${latestDevice}</span></div>
-        <div class="sub-row"><span>操作</span><span><input type="text" id="cardInput" placeholder="输入卡密..." style="width:120px;padding:4px;border:1px solid #ffe4e6;border-radius:8px;"></span></div>
-        <button class="action-btn" onclick="bindDevice()">绑定新设备</button>
-      </div>
-    `;
-    return;
-  }
-
-  // 其他页面保持原有的演示逻辑
-  const cfg = pageConfigs[key] || { title: customTitle || '功能页', rows:[['状态','演示模式']], btn:'点我测试', tip:'点击成功（演示）' };
-  titleEl.innerText = customTitle || cfg.title;
-  const rowsHtml = cfg.rows.map(r => `<div class="sub-row"><span>${r[0]}</span><span class="pill">${r[1]}</span></div>`).join('');
-  contentEl.innerHTML = `<div class="sub-panel">${rowsHtml}<button class="action-btn" onclick="showToast('${cfg.tip}')">${cfg.btn}</button></div>`;
-}
-
-// --- 数据库操作函数 ---
-async function generateCard() {
-  // 生成一个随机卡密
-  const newCode = 'DJ-' + Math.random().toString(36).substring(2, 6).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase();
-  const { error } = await supabase.from('cards').insert({ code: newCode, status: 'unused' });
-  if (error) { showToast('生成失败: ' + error.message); } else { showToast('已生成新卡密: ' + newCode); renderSub('card'); }
-}
-
-async function bindDevice() {
-  const input = document.getElementById('cardInput');
-  const cardCode = input ? input.value.trim() : '';
-  if (!cardCode) { showToast('请输入卡密'); return; }
-
-  // 1. 检查卡密是否有效且未使用
-  const { data: card, error: cardError } = await supabase.from('cards').select('id, status').eq('code', cardCode).single();
-  if (cardError || !card) { showToast('卡密无效'); return; }
-  if (card.status !== 'unused') { showToast('卡密已被使用'); return; }
-
-  // 2. 将卡密标记为已使用，并插入设备记录
-  const { error: updateError } = await supabase.from('cards').update({ status: 'used' }).eq('id', card.id);
-  if (updateError) { showToast('更新卡密状态失败'); return; }
-
-  const deviceName = 'iPhone 演示机'; // 可以改成更真实的设备名
-  const { error: insertError } = await supabase.from('devices').insert({ card_code: cardCode, device_name: deviceName });
-  if (insertError) { showToast('绑定失败'); return; }
-
-  showToast('绑定成功！');
-  renderSub('device'); // 刷新设备页面
-}
-
-// --- 原有导航逻辑 (保持不变) ---
-function openPage(title, key) {
-  document.getElementById('homePage').classList.add('hidden');
-  document.getElementById('subPage').classList.add('active');
-  renderSub(key, title);
-  setActiveNav(key);
-  window.scrollTo(0, 0);
-}
-function switchTab(tab) {
-  if (tab === 'home') { goHome(); return; }
-  openPage('', tab);
-  setActiveNav(tab);
-}
-function goHome() {
-  document.getElementById('homePage').classList.remove('hidden');
-  document.getElementById('subPage').classList.remove('active');
-  setActiveNav('home');
-  window.scrollTo(0, 0);
-}
-function setActiveNav(key) {
-  document.querySelectorAll('.nav-item').forEach(el => { el.classList.toggle('active', el.dataset.tab === key); });
-}
+  tryNext();
+})(function () {
+  window.__supabaseReady = !!window.supabase;
+  if (typeof window.__initApp === 'function') window.__initApp();
+});
 </script>
 
+<script>
+window.App = (function () {
+  const SUPABASE_URL = 'https://xhdkjplhrntawrdndhqm.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_To48prxnBhxCqDAxLeVtaQ_e7N3JPTt';
+  const WECHAT_ID = 'your_wechat_id';
+  const PRICE = '9.9';
+
+  let db = null;
+  let currentUser = null;
+  let currentKey = 'home';
+
+  function initDb() {
+    if (db) return true;
+    if (window.supabase && typeof window.supabase.createClient === 'function') {
+      try { db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) { console.warn(e); }
+    }
+    return !!db;
+  }
+
+  function load(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+  function save(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  function setCloudStatus(text) {
+    const el = document.getElementById('cloudStatus');
+    if (el) el.textContent = text;
+  }
+
+  function setLoginBtn() {
+    const btn = document.getElementById('loginBtn');
+    if (!btn) return;
+    if (currentUser) {
+      btn.textContent = (currentUser.role === 'admin' ? '管理员' : '代理') + '：' + (currentUser.name || currentUser.id);
+    } else {
+      btn.textContent = '管理员登录';
+    }
+  }
+
+  function openLogin() {
+    document.getElementById('loginError').textContent = '';
+    document.getElementById('loginMask').classList.add('show');
+  }
+  function closeLogin() {
+    document.getElementById('loginMask').classList.remove('show');
+  }
+
+  async function submitLogin() {
+    const id = document.getElementById('adminUser').value.trim();
+    const pwd = document.getElementById('adminPwd').value.trim();
+    const err = document.getElementById('loginError');
+    if (!id || !pwd) { err.textContent = '请输入账号和密码'; return; }
+    if (!initDb()) { err.textContent = '云数据库未连接，请刷新或检查网络'; return; }
+
+    const res = await db.from('profiles').select('*').eq('id', id).maybeSingle();
+    if (res.error) { err.textContent = '连接失败：' + res.error.message; return; }
+    if (!res.data) { err.textContent = '账号不存在'; return; }
+    if (res.data.password_hash !== pwd) { err.textContent = '密码错误'; return; }
+
+    currentUser = res.data;
+    save('dj_current_user', currentUser);
+    setLoginBtn();
+    closeLogin();
+    toast('登录成功：' + currentUser.id);
+    if (currentKey !== 'home') render(currentKey);
+  }
+
+  function onAdminBtn() {
+    if (currentUser) {
+      if (confirm('退出当前登录？')) {
+        currentUser = null;
+        localStorage.removeItem('dj_current_user');
+        setLoginBtn();
+        toast('已退出');
+        home();
+      }
+    } else {
+      openLogin();
+    }
+  }
+
+  function isAdmin() { return currentUser && currentUser.role === 'admin'; }
+
+  const restrictedKeys = ['card', 'agent', 'shop', 'source', 'cert'];
+
+  function requirePermission(key) {
+    if (restrictedKeys.includes(key) && !currentUser) {
+      openLogin();
+      toast('请先登录管理员或代理账号');
+      return false;
+    }
+    if (['source', 'cert'].includes(key) && !isAdmin()) {
+      openLogin();
+      toast('该功能仅管理员可用');
+      return false;
+    }
+    return true;
+  }
+
+  async function getCards() {
+    if (!initDb()) return [];
+    const res = await db.from('cards').select('*').order('id', { ascending: false });
+    if (res.error) { toast('读取卡密失败：' + res.error.message); return []; }
+    return res.data || [];
+  }
+
+  async function getDevices() {
+    if (!initDb()) return [];
+    const res = await db.from('devices').select('*').order('id', { ascending: false });
+    if (res.error) { toast('读取设备失败：' + res.error.message); return []; }
+    return res.data || [];
+  }
+
+  async function getOrders() {
+    if (!initDb()) return [];
+    const res = await db.from('orders').select('*').order('id', { ascending: false });
+    if (res.error) return [];
+    return res.data || [];
+  }
+
+  function genCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    function part() {
+      let s = '';
+      for (let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
+      return s;
+    }
+    return 'DJ-' + part() + '-' + part() + '-' + part();
+  }
+
+  function setActiveNav(key) {
+    document.querySelectorAll('.nav-item').forEach(el => {
+      el.classList.toggle('active', el.getAttribute('data-tab') === key);
+    });
+  }
+
+  const titles = {
+    buy: '购买卡密',
+    device: '设备激活',
+    card: '卡密管理',
+    agent: '简易代销',
+    wallet: '钱包管理',
+    app: '应用管理',
+    shop: '贴牌 / 证书小铺',
+    source: '软件源管理',
+    cert: '企业证书',
+    help: '帮助中心'
+  };
+
+  async function render(key) {
+    const titleEl = document.getElementById('subTitle');
+    const box = document.getElementById('subContent');
+    titleEl.textContent = titles[key] || '功能页';
+
+    if (key === 'buy') {
+      box.innerHTML = `
+        <div class="sub-panel pay-box">
+          <div style="font-weight:bold;font-size:15px;">呆胶布软件激活卡密</div>
+          <div class="pay-price">¥ ${PRICE} / 张</div>
+          <div class="pay-note">请使用微信扫码付款，付款时备注你的手机号或邮箱</div>
+          <img class="pay-qr" src="pay.png" alt="微信收款码" onerror="this.style.display='none'; document.getElementById('qrTip').style.display='block';">
+          <div id="qrTip" style="display:none;color:#e11d48;font-size:13px;padding:10px;">
+            收款码图片未找到：请上传 pay.png 到仓库根目录
+          </div>
+          <div class="pay-note">
+            付款后截图发给客服微信：<b>${WECHAT_ID}</b><br>
+            客服核对后发送卡密，然后到「设备激活」输入卡密绑定
+          </div>
+          <input id="buyContact" class="text-input" placeholder="填写你的手机号或邮箱（便于核对）">
+          <button class="action-btn" onclick="App.submitBuy()">我已完成付款，提交订单</button>
+        </div>
+        <div class="sub-panel">
+          <div class="sub-row"><span>1. 扫码付款</span><span class="pill">¥${PRICE}</span></div>
+          <div class="sub-row"><span>2. 截图给客服</span><span class="pill">人工核账</span></div>
+          <div class="sub-row"><span>3. 收卡密激活</span><span class="pill">立即生效</span></div>
+        </div>
+      `;
+      return;
+    }
+
+    if (key === 'card') {
+      box.innerHTML = '<div class="sub-panel">加载卡密中...</div>';
+      const cards = await getCards();
+      const unused = cards.filter(c => c.status === 'unused').length;
+      const used = cards.filter(c => c.status === 'used').length;
+      const latest = cards.length ? cards[0].code : '暂无';
+      const listHtml = cards.slice(0, 10).map(c => `
+        <div class="sub-row">
+          <span style="font-size:13px;">${c.code}</span>
+          <span class="pill">${c.status === 'unused' ? '未使用' : c.status === 'used' ? '已使用' : '已禁用'}</span>
+        </div>
+      `).join('') || '<div class="sub-row"><span>暂无卡密</span></div>';
+
+      box.innerHTML = `
+        <div class="sub-panel">
+          <div class="sub-row"><span>可用卡密</span><span class="pill">${unused} 张</span></div>
+          <div class="sub-row"><span>已使用</span><span class="pill">${used} 张</span></div>
+          <div class="sub-row"><span>最新卡密</span><span class="pill">${latest}</span></div>
+          <button class="action-btn" onclick="App.generateCard()">生成一张卡密</button>
+        </div>
+        <div class="sub-panel">
+          <div style="font-weight:bold;margin-bottom:4px;">卡密列表</div>
+          ${listHtml}
+        </div>
+      `;
+      return;
+    }
+
+    if (key === 'device') {
+      box.innerHTML = '<div class="sub-panel">加载设备中...</div>';
+      const devices = await getDevices();
+      const listHtml = devices.slice(0, 10).map(d => `
+        <div class="sub-row">
+          <span>${d.device_name || '未知设备'}</span>
+          <span class="pill">${d.card_code}</span>
+        </div>
+      `).join('') || '<div class="sub-row"><span>暂无绑定设备</span></div>';
+
+      box.innerHTML = `
+        <div class="sub-panel">
+          <div class="sub-row"><span>已绑定设备</span><span class="pill">${devices.length} 台</span></div>
+          <input id="cardInput" class="text-input" placeholder="输入卡密，例如 DJ-XXXX-XXXX-XXXX">
+          <button class="action-btn" onclick="App.bindDevice()">绑定并激活</button>
+        </div>
+        <div class="sub-panel">
+          <div style="font-weight:bold;margin-bottom:4px;">绑定记录</div>
+          ${listHtml}
+        </div>
+      `;
+      return;
+    }
+
+    if (key === 'agent') {
+      box.innerHTML = '<div class="sub-panel">加载代销数据中...</div>';
+      const orders = await getOrders();
+      const totalCommission = orders.reduce((s, o) => s + Number(o.commission || 0), 0);
+      const listHtml = orders.slice(0, 10).map(o => `
+        <div class="sub-row">
+          <span>${o.order_no}</span>
+          <span class="pill">¥${o.amount} / 佣¥${o.commission}</span>
+        </div>
+      `).join('') || '<div class="sub-row"><span>暂无代销订单</span></div>';
+
+      box.innerHTML = `
+        <div class="sub-panel">
+          <div class="sub-row"><span>当前身份</span><span class="pill">${currentUser ? currentUser.role : '未登录'}</span></div>
+          <div class="sub-row"><span>累计佣金</span><span class="pill">¥ ${totalCommission.toFixed(2)}</span></div>
+          <button class="action-btn" onclick="App.createAgentOrder()">模拟一笔代销订单</button>
+        </div>
+        <div class="sub-panel">
+          <div style="font-weight:bold;margin-bottom:4px;">订单记录</div>
+          ${listHtml}
+        </div>
+      `;
+      return;
+    }
+
+    if (key === 'wallet') {
+      const w = load('dj_wallet_v2', { balance: 128, income: 6.5, signed: false });
+      box.innerHTML = `
+        <div class="sub-panel">
+          <div class="sub-row"><span>账户余额</span><span class="pill">¥ ${w.balance.toFixed(2)}</span></div>
+          <div class="sub-row"><span>今日收益</span><span class="pill">¥ ${w.income.toFixed(2)}</span></div>
+          <div class="sub-row"><span>签到状态</span><span class="pill">${w.signed ? '今日已签' : '未签到'}</span></div>
+          <button class="action-btn" onclick="App.signIn()">${w.signed ? '今日已签到' : '模拟签到 +1 元'}</button>
+        </div>
+      `;
+      return;
+    }
+
+    const configs = {
+      app: { rows: [['应用数量', '3 个'], ['默认源', '稳定线路'], ['更新状态', '已是最新']], btn: '检查更新', tip: '已检查更新（演示）' },
+      source: { rows: [['当前源', '官方源'], ['连接延迟', '28 ms'], ['状态', '正常']], btn: '测试连接', tip: '软件源连接正常（演示）' },
+      shop: { rows: [['在售商品', '2 个'], ['店铺状态', '营业中'], ['今日访问', '12 次']], btn: '刷新小铺', tip: '小铺已刷新（演示）' },
+      cert: { rows: [['可用证书', '1 个'], ['有效期', '共享体验'], ['说明', '可生成卡密兑换体验']], btn: '体验生成兑换卡密', tip: '体验卡密已生成（演示）' },
+      help: {
+        rows: [
+          ['购买流程', '扫码付款 → 截图客服 → 发卡密'],
+          ['激活方式', '设备激活页输入卡密'],
+          ['客服微信', WECHAT_ID]
+        ],
+        btn: '我知道了',
+        tip: '有问题随时联系客服'
+      }
+    };
+    const cfg = configs[key] || { rows: [['状态', '演示模式']], btn: '点我测试', tip: '点击成功（演示）' };
+    const rowsHtml = cfg.rows.map(r => `<div class="sub-row"><span>${r[0]}</span><span class="pill">${r[1]}</span></div>`).join('');
+    box.innerHTML = `
+      <div class="sub-panel">
+        ${rowsHtml}
+        <button class="action-btn" onclick="App.toast('${cfg.tip}')">${cfg.btn}</button>
+      </div>
+    `;
+  }
+
+  async function generateCard() {
+    if (!isAdmin()) { toast('仅管理员可生成卡密'); return; }
+    if (!initDb()) { toast('云数据库未连接'); return; }
+    const code = genCode();
+    const res = await db.from('cards').insert({
+      code,
+      status: 'unused',
+      owner_id: currentUser.id,
+      price: Number(PRICE)
+    });
+    if (res.error) { toast('生成失败：' + res.error.message); return; }
+    toast('已生成：' + code);
+    render('card');
+  }
+
+  async function bindDevice() {
+    const input = document.getElementById('cardInput');
+    const code = input ? input.value.trim().toUpperCase() : '';
+    if (!code) { toast('请输入卡密'); return; }
+    if (!initDb()) { toast('云数据库未连接'); return; }
+
+    const res = await db.from('cards').select('*').eq('code', code).maybeSingle();
+    if (res.error || !res.data) { toast('卡密不存在'); return; }
+    if (res.data.status !== 'unused') { toast('卡密已被使用或禁用'); return; }
+
+    const upd = await db.from('cards').update({
+      status: 'used',
+      used_at: new Date().toISOString(),
+      used_by_device: 'iPhone 演示机'
+    }).eq('id', res.data.id);
+    if (upd.error) { toast('核销失败：' + upd.error.message); return; }
+
+    const ins = await db.from('devices').insert({
+      card_code: code,
+      device_name: 'iPhone 演示机'
+    });
+    if (ins.error) { toast('写入设备失败：' + ins.error.message); return; }
+
+    toast('绑定成功');
+    render('device');
+  }
+
+  async function submitBuy() {
+    const contactEl = document.getElementById('buyContact');
+    const contact = contactEl ? contactEl.value.trim() : '';
+    if (!contact) { toast('请填写手机号或邮箱'); return; }
+    if (!initDb()) { toast('云数据库未连接'); return; }
+
+    const orderNo = 'BUY' + Date.now();
+    const res = await db.from('orders').insert({
+      order_no: orderNo,
+      agent_id: 'buyer',
+      card_code: '',
+      amount: Number(PRICE),
+      commission: 0,
+      status: 'pending'
+    });
+    if (res.error) { toast('提交失败：' + res.error.message); return; }
+
+    toast('订单已提交，请加客服微信发付款截图');
+  }
+
+  async function createAgentOrder() {
+    if (!currentUser) { toast('请先登录'); return; }
+    if (!initDb()) { toast('云数据库未连接'); return; }
+    const orderNo = 'ORD' + Date.now();
+    const amount = Number(PRICE);
+    const commission = Number((amount * (currentUser.commission_rate || 0.3)).toFixed(2));
+    const res = await db.from('orders').insert({
+      order_no: orderNo,
+      agent_id: currentUser.id,
+      card_code: 'DJ-DEMO-DEMO-DEMO',
+      amount,
+      commission,
+      status: 'paid'
+    });
+    if (res.error) { toast('下单失败：' + res.error.message); return; }
+    toast('已生成模拟订单，佣金 ¥' + commission);
+    render('agent');
+  }
+
+  function signIn() {
+    const w = load('dj_wallet_v2', { balance: 128, income: 6.5, signed: false });
+    if (w.signed) { toast('今天已签'); return; }
+    w.signed = true; w.balance += 1; w.income += 1;
+    save('dj_wallet_v2', w);
+    toast('签到 +¥1');
+    render('wallet');
+  }
+
+  function open(key) {
+    if (!requirePermission(key)) return;
+    currentKey = key;
+    document.getElementById('homePage').classList.add('hidden');
+    document.getElementById('subPage').classList.add('active');
+    render(key);
+    setActiveNav(key);
+    window.scrollTo(0, 0);
+  }
+
+  function home() {
+    currentKey = 'home';
+    document.getElementById('homePage').classList.remove('hidden');
+    document.getElementById('subPage').classList.remove('active');
+    setActiveNav('home');
+    window.scrollTo(0, 0);
+  }
+
+  function tab(key) {
+    if (key === 'home') home(); else open(key);
+  }
+
+  window.__initApp = function () {
+    currentUser = load('dj_current_user', null);
+    setLoginBtn();
+    if (!initDb()) {
+      setCloudStatus('云库连接失败，请刷新重试');
+      return;
+    }
+    setCloudStatus('正在检测云数据库...');
+    db.from('profiles').select('id').limit(1).then(res => {
+      if (res.error) setCloudStatus('云库表未建好或网络异常');
+      else setCloudStatus('云数据库已连接');
+    }).catch(() => setCloudStatus('云库连接超时，请刷新'));
+  };
+
+  if (window.__supabaseReady) {
+    setTimeout(() => window.__initApp && window.__initApp(), 0);
+  }
+
+  return {
+    toast,
+    open,
+    home,
+    tab,
+    onAdminBtn,
+    closeLogin,
+    submitLogin,
+    generateCard,
+    bindDevice,
+    submitBuy,
+    createAgentOrder,
+    signIn
+  };
+})();
+</script>
 </body>
 </html>
