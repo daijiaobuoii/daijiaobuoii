@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>呆胶布</title>
+
+<!-- 可选：接 Supabase 云数据库时用 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  background: #ffe4e6;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+  padding: 12px 14px calc(110px + env(safe-area-inset-bottom));
+  max-width: 480px;
+  margin: 0 auto;
+  color: #111827;
+}
+
+/* 顶部 */
+.topbar {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 16px rgba(255,123,156,0.18);
+}
+.logo { font-weight: bold; font-size: 17px; color: #ff7b9c; }
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: #ffb8b8; cursor: pointer;
+}
+
+/* 通知 */
+.notice {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 14px rgba(255,123,156,0.12);
+}
+.notice-title { font-size: 16px; font-weight: bold; color: #ff7b9c; }
+.notice-sub {
+  font-size: 12px;
+  background: #ffe4e6;
+  color: #ff7b9c;
+  padding: 2px 8px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-top: 4px;
+}
+.notice-btn {
+  font-size: 13px;
+  background: #ffb8b8;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+/* 标题 */
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 14px 2px 10px;
+  font-weight: bold;
+  font-size: 16px;
+  color: #111827;
+}
+.section-title .en {
+  font-size: 12px;
+  color: #be5a83;
+  font-weight: normal;
+}
+
+/* 双列卡片 */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.card {
+  background: #ffbaba;
+  border-radius: 18px;
+  padding: 16px 14px;
+  box-shadow: 0 4px 14px rgba(255,123,156,0.20);
+  cursor: pointer;
+  transition: transform .12s ease, opacity .12s ease;
+}
+.card:active { transform: scale(.97); opacity: .9; }
+.icon {
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  color: #111827;
+}
+.card-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(190,90,131,0.35);
+}
+.card-desc {
+  font-size: 12px;
+  color: #ffffff;
+  margin-top: 4px;
+  opacity: .96;
+  text-shadow: 0 1px 2px rgba(190,90,131,0.35);
+}
+
+/* 子页面 */
+.sub-page { display: none; }
+.sub-page.active { display: block; }
+.home-page.hidden { display: none; }
+
+.sub-header {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 16px rgba(255,123,156,0.16);
+}
+.sub-back {
+  border: none;
+  background: #ffe4e6;
+  color: #be5a83;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.sub-title { font-weight: bold; font-size: 16px; color: #ff7b9c; }
+
+.sub-panel {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 4px 14px rgba(255,123,156,0.14);
+  margin-bottom: 12px;
+}
+.sub-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #ffe4e6;
+  font-size: 14px;
+  gap: 10px;
+}
+.sub-row:last-child { border-bottom: none; }
+.pill {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #ffe4e6;
+  color: #be5a83;
+  word-break: break-all;
+}
+.action-btn {
+  width: 100%;
+  margin-top: 10px;
+  border: none;
+  background: #ffbaba;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 12px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.action-btn:active { opacity: .85; }
+.text-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ffd1dc;
+  border-radius: 12px;
+  font-size: 14px;
+  outline: none;
+  margin-top: 8px;
+}
+
+/* 底部悬浮导航 */
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: calc(100% - 28px);
+  max-width: 452px;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(10px);
+  border-radius: 40px;
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 6px;
+  box-shadow: 0 8px 24px rgba(255,123,156,0.22);
+  z-index: 99;
+}
+.nav-item {
+  font-size: 11px;
+  color: #be5a83;
+  text-align: center;
+  padding: 6px 8px;
+  border-radius: 30px;
+  cursor: pointer;
+  user-select: none;
+}
+.nav-item.active {
+  background: #ffb8b8;
+  color: #ffffff;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(255,123,156,0.25);
+}
+
+/* 轻提示 */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 100px;
+  transform: translateX(-50%) translateY(10px);
+  background: rgba(17,24,39,0.88);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all .2s ease;
+  z-index: 200;
+  max-width: 80%;
+  text-align: center;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- 首页 -->
+<div id="homePage" class="home-page">
+  <div class="topbar">
+    <div class="logo">呆胶布</div>
+    <div class="avatar" onclick="showToast('个人中心：呆胶布用户')"></div>
+  </div>
+
+  <div class="notice">
+    <div>
+      <div class="notice-title">系统通知</div>
+      <div id="bindStatus" class="notice-sub">公众号未绑定</div>
+    </div>
+    <button id="bindBtn" class="notice-btn" onclick="toggleBind()">公众号</button>
+  </div>
+
+  <div class="section-title">
+    <div>常用功能</div>
+    <span class="en">Quick Actions</span>
+  </div>
+
+  <div class="grid">
+    <div class="card" onclick="openPage('设备管理','device')">
+      <div class="icon">📱</div><div class="card-name">设备管理</div>
+    </div>
+    <div class="card" onclick="openPage('钱包管理','wallet')">
+      <div class="icon">💳</div><div class="card-name">钱包管理</div>
+    </div>
+    <div class="card" onclick="openPage('应用管理','app')">
+      <div class="icon">▦</div><div class="card-name">应用管理</div>
+    </div>
+    <div class="card" onclick="openPage('软件源管理','source')">
+      <div class="icon">📲</div><div class="card-name">软件源管理</div>
+    </div>
+    <div class="card" onclick="openPage('卡密管理','card')">
+      <div class="icon">▤</div><div class="card-name">卡密管理</div>
+    </div>
+    <div class="card" onclick="openPage('贴牌管理','shop')">
+      <div class="icon">🎁</div><div class="card-name">贴牌管理</div>
+    </div>
+    <div class="card" onclick="openPage('简易代销','agent')">
+      <div class="icon">▦</div><div class="card-name">简易代销</div>
+    </div>
+    <div class="card" onclick="openPage('证书小铺','shop')">
+      <div class="icon">▦</div><div class="card-name">证书小铺</div>
+      <div class="card-desc">证书小铺</div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <div>其他功能</div>
+    <span class="en">Third Party</span>
+  </div>
+
+  <div class="grid">
+    <div class="card" onclick="openPage('企业证书','cert')">
+      <div class="icon">▦</div>
+      <div class="card-name">企业证书</div>
+      <div class="card-desc">免费共享企业书可生成卡密兑换体验</div>
+    </div>
+    <div class="card" onclick="openPage('帮助中心','help')">
+      <div class="icon">📖</div>
+      <div class="card-name">帮助中心</div>
+      <div class="card-desc">新手可看</div>
+    </div>
+  </div>
+</div>
+
+<!-- 子页面 -->
+<div id="subPage" class="sub-page">
+  <div class="sub-header">
+    <button class="sub-back" onclick="goHome()">← 返回</button>
+    <div id="subTitle" class="sub-title">页面标题</div>
+    <div style="width:56px;"></div>
+  </div>
+  <div id="subContent"></div>
+</div>
+
+<!-- 底部导航 -->
+<div class="bottom-nav">
+  <div class="nav-item active" data-tab="home" onclick="switchTab('home')">首页</div>
+  <div class="nav-item" data-tab="device" onclick="switchTab('device')">设备</div>
+  <div class="nav-item" data-tab="agent" onclick="switchTab('agent')">代销</div>
+  <div class="nav-item" data-tab="shop" onclick="switchTab('shop')">小铺</div>
+  <div class="nav-item" data-tab="app" onclick="switchTab('app')">应用</div>
+  <div class="nav-item" data-tab="card" onclick="switchTab('card')">卡密</div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* =========================================================
+   1. 可选：填了 Supabase 就用云端，不填就自动用本地演示
+   填法：把下面两个单引号里换成你的 Project URL 和 anon key
+   ========================================================= */
+const SUPABASE_URL = ''; // 例如 'https://xxxx.supabase.co'
+const SUPABASE_KEY = ''; // 例如 'eyJhbGciOi...'
+
+let db = null;
+if (SUPABASE_URL && SUPABASE_KEY && window.supabase) {
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+}
+
+/* =========================================================
+   2. 本地存储兜底（未配置 Supabase 时使用）
+   ========================================================= */
+function loadLocal(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+function saveLocal(key, val) {
+  localStorage.setItem(key, JSON.stringify(val));
+}
+
+/* =========================================================
+   3. 通用提示 / 公众号绑定
+   ========================================================= */
+let isBound = false;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.innerText = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function toggleBind() {
+  isBound = !isBound;
+  document.getElementById('bindStatus').innerText = isBound ? '公众号已绑定' : '公众号未绑定';
+  document.getElementById('bindBtn').innerText = isBound ? '已绑定' : '公众号';
+  showToast(isBound ? '已绑定公众号（演示）' : '已取消绑定');
+}
+
+/* =========================================================
+   4. 卡密 & 设备数据读写（Supabase 或 localStorage）
+   ========================================================= */
+async function getCards() {
+  if (db) {
+    const { data, error } = await db.from('cards').select('*').order('id', { ascending: false });
+    if (error) throw error;
+    return data || [];
+  }
+  return loadLocal('dj_cards', []);
+}
+
+async function createCard(code) {
+  if (db) {
+    const { error } = await db.from('cards').insert({ code, status: 'unused' });
+    if (error) throw error;
+  } else {
+    const list = loadLocal('dj_cards', []);
+    list.unshift({ id: Date.now(), code, status: 'unused' });
+    saveLocal('dj_cards', list);
+  }
+}
+
+async function getDevices() {
+  if (db) {
+    const { data, error } = await db.from('devices').select('*').order('id', { ascending: false });
+    if (error) throw error;
+    return data || [];
+  }
+  return loadLocal('dj_devices', []);
+}
+
+async function bindDeviceByCode(code, deviceName) {
+  if (db) {
+    // 1. 查卡密
+    const { data: card, error: e1 } = await db.from('cards').select('*').eq('code', code).single();
+    if (e1 || !card) throw new Error('卡密不存在');
+    if (card.status !== 'unused') throw new Error('卡密已被使用');
+
+    // 2. 标记已用
+    const { error: e2 } = await db.from('cards').update({ status: 'used' }).eq('id', card.id);
+    if (e2) throw e2;
+
+    // 3. 写入设备
+    const { error: e3 } = await db.from('devices').insert({ card_code: code, device_name: deviceName });
+    if (e3) throw e3;
+  } else {
+    const cards = loadLocal('dj_cards', []);
+    const target = cards.find(c => c.code === code);
+    if (!target) throw new Error('卡密不存在');
+    if (target.status !== 'unused') throw new Error('卡密已被使用');
+    target.status = 'used';
+    saveLocal('dj_cards', cards);
+
+    const devices = loadLocal('dj_devices', []);
+    devices.unshift({ id: Date.now(), card_code: code, device_name: deviceName, bound_at: new Date().toISOString() });
+    saveLocal('dj_devices', devices);
+  }
+}
+
+/* =========================================================
+   5. 页面配置 & 子页面渲染
+   ========================================================= */
+const pageConfigs = {
+  wallet: {
+    title: '钱包管理',
+    rows: [['账户余额', '¥ 128.00'], ['今日收益', '¥ 6.50'], ['提现状态', '正常']],
+    btn: '模拟签到 +1 元',
+    tip: '签到成功 +¥1.00（演示）'
+  },
+  app: {
+    title: '应用管理',
+    rows: [['应用数量', '3 个'], ['默认源', '稳定线路'], ['更新状态', '已是最新']],
+    btn: '检查更新',
+    tip: '已检查更新（演示）'
+  },
+  source: {
+    title: '软件源管理',
+    rows: [['当前源', '官方源'], ['连接延迟', '28 ms'], ['状态', '正常']],
+    btn: '测试连接',
+    tip: '软件源连接正常（演示）'
+  },
+  agent: {
+    title: '简易代销',
+    rows: [['代理等级', '普通代理'], ['今日订单', '0 单'], ['预计佣金', '¥ 0.00']],
+    btn: '刷新代销数据',
+    tip: '代销数据已刷新（演示）'
+  },
+  shop: {
+    title: '证书小铺',
+    rows: [['在售商品', '2 个'], ['店铺状态', '营业中'], ['今日访问', '12 次']],
+    btn: '刷新小铺',
+    tip: '小铺已刷新（演示）'
+  },
+  cert: {
+    title: '企业证书',
+    rows: [['可用证书', '1 个'], ['有效期', '共享体验'], ['说明', '可生成卡密兑换体验']],
+    btn: '体验生成兑换卡密',
+    tip: '体验卡密已生成（演示）'
+  },
+  help: {
+    title: '帮助中心',
+    rows: [['新手引导', '查看教程'], ['常见问题', '卡密如何绑定'], ['联系支持', 'QQ交流群']],
+    btn: '我知道了',
+    tip: '有问题可随时查看帮助（演示）'
+  }
+};
+
+async function renderSub(key, customTitle) {
+  const titleEl = document.getElementById('subTitle');
+  const box = document.getElementById('subContent');
+  titleEl.innerText = customTitle || (pageConfigs[key] && pageConfigs[key].title) || '功能页';
+
+  /* 卡密管理 */
+  if (key === 'card') {
+    box.innerHTML = `<div class="sub-panel"><div style="text-align:center;padding:16px;color:#be5a83;">加载卡密数据中...</div></div>`;
+    try {
+      const cards = await getCards();
+      const unused = cards.filter(c => c.status === 'unused').length;
+      const used = cards.length - unused;
+      const latest = cards.length ? cards[0].code : '暂无';
+      const listHtml = cards.slice(0, 6).map(c => `
+        <div class="sub-row">
+          <span style="font-size:13px;">${c.code}</span>
+          <span class="pill">${c.status === 'unused' ? '未使用' : '已使用'}</span>
+        </div>
+      `).join('') || `<div class="sub-row"><span>暂无卡密</span></div>`;
+
+      box.innerHTML = `
+        <div class="sub-panel">
+          <div class="sub-row"><span>可用卡密</span><span class="pill">${unused} 张</span></div>
+          <div class="sub-row"><span>已使用</span><span class="pill">${used} 张</span></div>
+          <div class="sub-row"><span>最新卡密</span><span class="pill">${latest}</span></div>
+          <button class="action-btn" onclick="generateCard()">生成一张测试卡密</button>
+        </div>
+        <div class="sub-panel">
+          <div style="font-weight:bold;margin-bottom:4px;color:#111827;">卡密列表</div>
+          ${listHtml}
+        </div>
+      `;
+    } catch (err) {
+      box.innerHTML = `<div class="sub-panel">加载失败：${err.message}</div>`;
+    }
+    return;
+  }
+
+  /* 设备管理 */
+  if (key === 'device') {
+    box.innerHTML = `<div class="sub-panel"><div style="text-align:center;padding:16px;color:#be5a83;">加载设备数据中...</div></div>`;
+    try {
+      const devices = await getDevices();
+      const listHtml = devices.slice(0, 6).map(d => `
+        <div class="sub-row">
+          <span>${d.device_name || '未知设备'}</span>
+          <span class="pill">${d.card_code}</span>
+        </div>
+      `).join('') || `<div class="sub-row"><span>暂无绑定设备</span></div>`;
+
+      box.innerHTML = `
+        <div class="sub-panel">
+          <div class="sub-row"><span>已绑定设备</span><span class="pill">${devices.length} 台</span></div>
+          <input id="cardInput" class="text-input" placeholder="输入卡密，例如 DJ-XXXX-XXXX">
+          <button class="action-btn" onclick="bindDevice()">绑定新设备</button>
+        </div>
+        <div class="sub-panel">
+          <div style="font-weight:bold;margin-bottom:4px;color:#111827;">绑定记录</div>
+          ${listHtml}
+        </div>
+      `;
+    } catch (err) {
+      box.innerHTML = `<div class="sub-panel">加载失败：${err.message}</div>`;
+    }
+    return;
+  }
+
+  /* 其他演示页面 */
+  const cfg = pageConfigs[key] || {
+    title: customTitle || '功能页',
+    rows: [['状态', '演示模式']],
+    btn: '点我测试',
+    tip: '点击成功（演示）'
+  };
+  const rowsHtml = cfg.rows.map(r => `
+    <div class="sub-row"><span>${r[0]}</span><span class="pill">${r[1]}</span></div>
+  `).join('');
+  box.innerHTML = `
+    <div class="sub-panel">
+      ${rowsHtml}
+      <button class="action-btn" onclick="showToast('${cfg.tip}')">${cfg.btn}</button>
+    </div>
+    <div class="sub-panel">
+      <div style="font-size:13px;color:#be5a83;line-height:1.6;">
+        当前为前端交互页面。卡密与设备页支持本地保存；配置 Supabase 后可多设备同步。
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================
+   6. 生成卡密 & 绑定设备
+   ========================================================= */
+async function generateCard() {
+  const rand = () => Math.random().toString(36).substring(2, 6).toUpperCase();
+  const code = `DJ-${rand()}-${rand()}`;
+  try {
+    await createCard(code);
+    showToast('已生成卡密：' + code);
+    renderSub('card', '卡密管理');
+  } catch (err) {
+    showToast('生成失败：' + err.message);
+  }
+}
+
+async function bindDevice() {
+  const input = document.getElementById('cardInput');
+  const code = input ? input.value.trim() : '';
+  if (!code) {
+    showToast('请先输入卡密');
+    return;
+  }
+  try {
+    await bindDeviceByCode(code, 'iPhone 演示机');
+    showToast('绑定成功！');
+    renderSub('device', '设备管理');
+  } catch (err) {
+    showToast(err.message || '绑定失败');
+  }
+}
+
+/* =========================================================
+   7. 导航切换
+   ========================================================= */
+function openPage(title, key) {
+  document.getElementById('homePage').classList.add('hidden');
+  document.getElementById('subPage').classList.add('active');
+  renderSub(key, title);
+  setActiveNav(key);
+  window.scrollTo(0, 0);
+}
+
+function switchTab(tab) {
+  if (tab === 'home') {
+    goHome();
+    return;
+  }
+  openPage('', tab);
+  setActiveNav(tab);
+}
+
+function goHome() {
+  document.getElementById('homePage').classList.remove('hidden');
+  document.getElementById('subPage').classList.remove('active');
+  setActiveNav('home');
+  window.scrollTo(0, 0);
+}
+
+function setActiveNav(key) {
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.tab === key);
+  });
+}
+</script>
+</body>
+</html>
